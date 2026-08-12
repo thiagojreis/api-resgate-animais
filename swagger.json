@@ -1,0 +1,145 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Resgate de Animais",
+    "description": "API RESTful para gestão de resgates de animais, voluntários e atendimentos.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor Local"
+    }
+  ],
+  "paths": {
+    "/api/animais": {
+      "get": {
+        "summary": "Lista todos os animais cadastrados",
+        "responses": {
+          "200": { "description": "Lista de animais retornada com sucesso." }
+        }
+      },
+      "post": {
+        "summary": "Cadastra um novo animal resgatado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Rex" },
+                  "especie": { "type": "string", "example": "Cão" },
+                  "dtResgate": { "type": "string", "example": "2025-01-10" },
+                  "sexo": { "type": "string", "example": "Macho" },
+                  "status": { "type": "string", "example": "Disponível" }
+                },
+                "required": ["nome", "especie"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Animal cadastrado com sucesso." },
+          "400": { "description": "Dados obrigatórios ausentes." }
+        }
+      }
+    },
+    "/api/animais/{id}": {
+      "put": {
+        "summary": "Atualiza os dados de um animal",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Animal atualizado com sucesso." },
+          "404": { "description": "Animal não encontrado." }
+        }
+      },
+      "delete": {
+        "summary": "Remove um animal do registro",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Animal removido com sucesso." },
+          "404": { "description": "Animal não encontrado." }
+        }
+      }
+    },
+    "/api/voluntarios": {
+      "get": {
+        "summary": "Lista todos os voluntários cadastrados",
+        "responses": {
+          "200": { "description": "Lista de voluntários retornada." }
+        }
+      },
+      "post": {
+        "summary": "Cadastra um novo voluntário",
+        "responses": {
+          "201": { "description": "Voluntário cadastrado." },
+          "400": { "description": "Dados obrigatórios ausentes." }
+        }
+      }
+    },
+    "/api/voluntarios/{id}": {
+      "patch": {
+        "summary": "Atualiza parcialmente dados do voluntário",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Voluntário atualizado." },
+          "404": { "description": "Voluntário não encontrado." }
+        }
+      },
+      "delete": {
+        "summary": "Remove um voluntário",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Voluntário removido." },
+          "404": { "description": "Voluntário não encontrado." }
+        }
+      }
+    },
+    "/api/resgates": {
+      "get": {
+        "summary": "Lista todo o histórico de resgates",
+        "responses": {
+          "200": { "description": "Lista de resgates retornada." }
+        }
+      },
+      "post": {
+        "summary": "Registra um novo resgate",
+        "responses": {
+          "201": { "description": "Resgate registrado." },
+          "400": { "description": "Dados obrigatórios ausentes." }
+        }
+      }
+    },
+    "/api/resgates/{id}": {
+      "patch": {
+        "summary": "Atualiza status do resgate",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Status do resgate atualizado." },
+          "404": { "description": "Resgate não encontrado." }
+        }
+      },
+      "delete": {
+        "summary": "Cancela/Exclui um resgate",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Resgate removido." },
+          "404": { "description": "Resgate não encontrado." }
+        }
+      }
+    }
+  }
+}
